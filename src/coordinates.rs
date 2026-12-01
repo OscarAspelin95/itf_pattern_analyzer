@@ -63,5 +63,77 @@ pub mod test {
     use super::*;
 
     #[test]
-    fn test_steps() {}
+    fn test_steps() {
+        let length_y = 100.0;
+        let length_x = 10.0;
+
+        // ^
+        // |
+        // .-----
+        let mut coordinates = Coordinates::new();
+        assert_eq!(coordinates.angle, ANGLE_P90);
+        assert_eq!(coordinates.left_foot.y, 0.0);
+        assert_eq!(coordinates.left_foot.x, 0.0);
+        assert_eq!(coordinates.right_foot.y, 0.0);
+        assert_eq!(coordinates.right_foot.x, 0.0);
+
+        //   ^
+        // . |
+        //   .----
+        coordinates.move_left_y(length_y, None);
+        coordinates.move_left_x(length_x, Some(&ANGLE_P90));
+
+        assert_eq!(coordinates.left_foot.y, 100.0);
+        assert_eq!(coordinates.left_foot.x, -10.0);
+
+        //   ^ .
+        // . |
+        //   |----
+        coordinates.move_right_y(2.0 * length_y, None);
+        coordinates.move_right_x(length_x, Some(&ANGLE_N90));
+
+        assert_eq!(coordinates.right_foot.y, 200.0);
+        assert_eq!(coordinates.right_foot.x, 10.0);
+
+        assert_eq!(coordinates.left_foot.y, 100.0);
+        assert_eq!(coordinates.left_foot.x, -10.0);
+
+        //   | .
+        // . |
+        //   v---->
+        coordinates.angle.turn(&ANGLE_P180);
+        assert_eq!(coordinates.angle, ANGLE_P270);
+
+        //   | .
+        //   |
+        // . v---->
+        coordinates.move_left_y(length_y, None);
+        assert_eq!(coordinates.left_foot.y, 0.0);
+        assert_eq!(coordinates.left_foot.x, -10.0);
+
+        assert_eq!(coordinates.right_foot.y, 200.0);
+        assert_eq!(coordinates.right_foot.x, 10.0);
+
+        //   |
+        //   |
+        // . v-.-->
+        coordinates.move_right_y(2.0 * length_y, None);
+
+        assert_eq!(coordinates.right_foot.y, 0.0);
+        assert_eq!(coordinates.right_foot.x, 10.0);
+
+        assert_eq!(coordinates.left_foot.y, 0.0);
+        assert_eq!(coordinates.left_foot.x, -10.0);
+
+        //   |
+        //   |
+        //   .---->
+        coordinates.move_left_x(length_x, Some(&ANGLE_P90));
+        coordinates.move_right_x(length_x, Some(&ANGLE_N90));
+
+        assert_eq!(coordinates.left_foot.y, 0.0);
+        assert_eq!(coordinates.left_foot.x, 0.0);
+        assert_eq!(coordinates.right_foot.y, 0.0);
+        assert_eq!(coordinates.right_foot.x, 0.0);
+    }
 }
